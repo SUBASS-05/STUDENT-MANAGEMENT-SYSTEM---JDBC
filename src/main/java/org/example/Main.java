@@ -4,7 +4,7 @@ import java.sql.*;
 public class Main{
     public static void main(String [] args) {
         Scanner sc = new Scanner(System.in);
-        StudentDAO dao = new StudentDAO();
+        StudentService service = new StudentService();
         while(true) {
             System.out.println("----------- student management system----------");
             System.out.println("1. Add students");
@@ -19,7 +19,7 @@ public class Main{
             switch (choice){
                 case 1:
                     System.out.println("Adding students details:");
-                    System.out.println(" ");
+                    System.out.println();
                     System.out.println("enter the student name:");
                     String name = sc.next();
                     System.out.println("enter the student id:");
@@ -27,19 +27,19 @@ public class Main{
                     System.out.println("enter the dep:");
                     String dep = sc.next();
 
-                    dao.addStudent(id,name,dep);
+                    service.addStudent(id,name,dep);
 
                     break;
                 case 2:
                     System.out.println("----listing all the students----");
-                    dao.getAllStudent();
+                    service.getAllStudent();
                     break;
                 case 3:
                     System.out.println("---- search student by id:");
                     System.out.println();
                     System.out.println("enter the id of the student to search:");
                     int search_id = sc.nextInt();
-                    dao.getById(search_id);
+                    service.getById(search_id);
                     break;
                 case 4:
                     System.out.println("----Updating the departments----");
@@ -48,14 +48,14 @@ public class Main{
                     search_id = sc.nextInt();
                     System.out.println("enter the new department:");
                     dep = sc.next();
-                    dao.updateDepById(dep,search_id);
+                    service.updateDepById(dep,search_id);
                     break;
                 case 5:
                     System.out.println("---- deleting the student");
                     System.out.println();
                     System.out.println("enter the student id to delete:");
                     id = sc.nextInt();
-                    dao.deleteStudentById(id);
+                    service.deleteStudentById(id);
                     break;
                 case 6:
                     System.out.println("thank you");
