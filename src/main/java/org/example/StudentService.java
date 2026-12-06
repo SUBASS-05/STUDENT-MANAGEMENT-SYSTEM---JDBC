@@ -1,36 +1,51 @@
 
 package org.example;
 
+import java.util.List;
+
 public class StudentService {
 
     StudentDAO dao = new StudentDAO();
 
-    public void addStudent(int id, String name, String dep) {
+    public void addStudent(StudentModel student) {
 
-        if (id <= 0) {
+        if (student.getId() <= 0) {
             System.out.println("Invalid student ID");
             return;
         }
 
-        if (name == null || name.trim().isEmpty()) {
+        if (student.getName() == null || student.getName().trim().isEmpty()) {
             System.out.println("Student name cannot be empty");
             return;
         }
 
-        if (dep == null || dep.trim().isEmpty()) {
+        if (student.getDep() == null || student.getDep().trim().isEmpty()) {
             System.out.println("Department cannot be empty");
             return;
         }
 
-        dao.addStudent(id, name, dep);
+        boolean add = dao.addStudent(student);
+        if(add){
+            System.out.println("added successfully");
+        }
+        else{
+            System.out.println("not added");
+        }
     }
-
 
     public void getAllStudent() {
 
-        dao.getAllStudent();
-    }
+        List<StudentModel> students = dao.getAllStudent();
 
+        if(students.isEmpty()){
+            System.out.println("no students found");
+            return;
+        }
+
+        for(StudentModel s : students){
+            System.out.println(s.getId()+"|"+s.getName()+"|"+s.getDep());
+        }
+    }
 
     public void getById(int id) {
 
@@ -39,9 +54,14 @@ public class StudentService {
             return;
         }
 
-        dao.getById(id);
-    }
+        StudentModel student = dao.getById(id);
 
+        if(student == null){
+            System.out.println("not found");
+            return;
+        }
+        System.out.println(student.getId()+" | "+student.getName()+" | "+student.getDep());
+    }
 
     public void updateDepById(String dep, int id) {
 
@@ -55,9 +75,14 @@ public class StudentService {
             return;
         }
 
-        dao.updateDepById(dep, id);
+        boolean update = dao.updateDepById(dep, id);
+        if(update){
+            System.out.println("updated succesfully");
+        }
+        else{
+            System.out.println("not updated");
+        }
     }
-
 
     public void deleteStudentById(int id) {
 
@@ -66,6 +91,12 @@ public class StudentService {
             return;
         }
 
-        dao.deleteStudentById(id);
+        boolean delete = dao.deleteStudentById(id);
+        if(delete){
+            System.out.println("delted successfully");
+        }
+        else{
+            System.out.println("not deleted");
+        }
     }
 }

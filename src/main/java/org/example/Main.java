@@ -17,51 +17,71 @@ public class Main{
             int choice = sc.nextInt();
 
             switch (choice){
+
                 case 1:
+
                     System.out.println("Adding students details:");
                     System.out.println();
+
                     System.out.println("enter the student name:");
                     String name = sc.next();
+
                     System.out.println("enter the student id:");
                     int id = sc.nextInt();
+
                     System.out.println("enter the dep:");
                     String dep = sc.next();
 
-                    service.addStudent(id,name,dep);
+                    StudentModel student = new StudentModel(id,name,dep);
+                    service.addStudent(student);
 
                     break;
+
                 case 2:
+
                     System.out.println("----listing all the students----");
                     service.getAllStudent();
                     break;
+
                 case 3:
+
                     System.out.println("---- search student by id:");
                     System.out.println();
+
                     System.out.println("enter the id of the student to search:");
-                    int search_id = sc.nextInt();
-                    service.getById(search_id);
+                    id = sc.nextInt();
+                    
+                    service.getById(id);
                     break;
+
                 case 4:
+
                     System.out.println("----Updating the departments----");
                     System.out.println();
                     System.out.println("enter the id to change the department:");
-                    search_id = sc.nextInt();
+                    id = sc.nextInt();
                     System.out.println("enter the new department:");
                     dep = sc.next();
-                    service.updateDepById(dep,search_id);
+                    service.updateDepById(dep,id);
                     break;
+
                 case 5:
+
                     System.out.println("---- deleting the student");
                     System.out.println();
                     System.out.println("enter the student id to delete:");
                     id = sc.nextInt();
                     service.deleteStudentById(id);
                     break;
+
                 case 6:
+
                     System.out.println("thank you");
                     sc.close();
                     return;
+
                 default:
+
                     System.out.println("Invalid choice");
             }
 

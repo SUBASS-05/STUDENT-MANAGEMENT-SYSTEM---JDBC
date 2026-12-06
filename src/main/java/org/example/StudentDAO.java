@@ -1,117 +1,112 @@
 package org.example;
-import com.mysql.cj.xdevapi.JsonParser;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
+
 public class StudentDAO {
-    public void addStudent(int id,String name,String dep){
-        try {
-            Connection con = DbConnection.getConnection();
-            String sql = "insert into student values(?,?,?)";
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setInt(1,id);
-            ps.setString(2,name);
-            ps.setString(3,dep);
+    public boolean addStudent(StudentModel student){
+
+        String sql = "insert into student (id,name,dep) values(?,?,?)";
+
+        try (Connection con = DbConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql)){
+
+            ps.setInt(1,student.getId());
+            ps.setString(2,student.getName());
+            ps.setString(3,student.getDep());
 
             int row = ps.executeUpdate();
-            if(row>0){
-                System.out.println("success"+row);
-            }
-            else{
-                System.out.print("not added");
-            }
-            ps.close();
-            con.close();
+            return row >0;
         }
         catch(SQLException e){
             e.printStackTrace();
         }
 
-
+        return false;
     }
-    public void getAllStudent(){
 
-        try{
-            Connection con = DbConnection.getConnection();
-            String sql = "select * from student";
+    public List<StudentModel> getAllStudent(){
 
+        List<StudentModel> students = new ArrayList<>();
+        String sql = "select * from student";
+
+        try(Connection con = DbConnection.getConnection();
             PreparedStatement ps = con.prepareStatement(sql);
-            ResultSet rs = ps.executeQuery();
+            ResultSet rs = ps.executeQuery()){
+
             while(rs.next()){
-                int id = rs.getInt("id");
-                String name = rs.getString("name");
-                String dep = rs.getString("dep");
-                System.out.println(id+" "+name+" "+dep);
+                StudentModel student = new StudentModel(rs.getInt("id"),
+                        rs.getString("name"),
+                        rs.getString("dep"));
+                students.add(student);
             }
-            rs.close();
-            ps.close();
-            con.close();
-        }catch(SQLException e){
-            e.printStackTrace();
-        }
-    }
-    public void getById(int id){
-        try{
-            Connection con = DbConnection.getConnection();
-            String sql = "select * from student where id = ?";
-            PreparedStatement ps = con.prepareStatement(sql);
-            ps.setInt(1,id);
-            ResultSet rs = ps.executeQuery();
-            if(rs.next()){
-                System.out.println(rs.getInt("id")+" "+rs.getString("name")+" "+rs.getString("dep"));
-            }
-            else{
-                System.out.println("not found");
-            }
-            rs.close();
-            ps.close();
-            con.close();
-
         }
         catch(SQLException e){
             e.printStackTrace();
         }
+        return students;
     }
-    public void updateDepById(String dep,int id){
-        try{
-            Connection con = DbConnection.getConnection();
-            String sql = "update student set dep = ? where id = ?";
-            PreparedStatement ps = con.prepareStatement(sql);
+
+    public StudentModel getById(int id){
+
+        String sql = "select * from student where id = ?";
+
+        try(Connection con = DbConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setInt(1,id);
+
+            try(ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    StudentModel student = new StudentModel(rs.getInt("id"),
+                            rs.getString("name"),
+                            rs.getString("dep"));
+                    return student;
+                }
+            }
+        }
+        catch(SQLException e){
+            e.printStackTrace();
+        }
+        return null;
+    }
+
+    public boolean updateDepById(String dep,int id){
+
+        String sql = "update student set dep = ? where id = ?";
+
+        try(Connection con = DbConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql)) {
+
             ps.setString(1,dep);
             ps.setInt(2,id);
+
             int row = ps.executeUpdate();
-            if(row>0){
-                System.out.println("updated");
-            }
-            else {
-                System.out.println(" not updated");
-            }
-            ps.close();
-            con.close();
+
+            return row>0;
         }
         catch(SQLException e){
             e.printStackTrace();
         }
-
-
+        return false;
     }
-    public void deleteStudentById(int id){
-        try{
-            Connection con = DbConnection.getConnection();
-            String sql = "delete from student where id = ?";
-            PreparedStatement ps = con.prepareStatement(sql);
+
+    public boolean deleteStudentById(int id){
+
+        String sql = "delete from student where id = ?";
+
+        try(Connection con = DbConnection.getConnection();
+            PreparedStatement ps = con.prepareStatement(sql)){
+
             ps.setInt(1,id);
             int row = ps.executeUpdate();
-            if(row>0){
-                System.out.println("deleted");
-            }
-            else{
-                System.out.println("not deleted");
-            }
-            ps.close();
-            con.close();
+
+            return row > 0;
         }
         catch(SQLException e){
             e.printStackTrace();
         }
+        return false;
     }
 }
