@@ -1,13 +1,20 @@
 
 package org.example;
 
+import java.sql.SQLException;
 import java.util.List;
 
 public class StudentService {
-
-    StudentDAO dao = new StudentDAO();
+    private final StudentDAO dao;
+    public StudentService(StudentDAO dao){
+        this.dao = dao;
+    }
 
     public void addStudent(StudentModel student) {
+
+        if(student == null){
+            System.out.println("student cannot be null");
+        }
 
         if (student.getId() <= 0) {
             System.out.println("Invalid student ID");
@@ -24,26 +31,35 @@ public class StudentService {
             return;
         }
 
-        boolean add = dao.addStudent(student);
-        if(add){
-            System.out.println("added successfully");
+        try {
+            boolean add = dao.addStudent(student);
+            if (add) {
+                System.out.println("added successfully");
+            } else {
+                System.out.println("not added");
+            }
         }
-        else{
-            System.out.println("not added");
+        catch(SQLException e){
+            System.out.println("DATABASE ERROR:"+e.getMessage());
         }
     }
 
     public void getAllStudent() {
 
-        List<StudentModel> students = dao.getAllStudent();
+        try {
+            List<StudentModel> students = dao.getAllStudent();
 
-        if(students.isEmpty()){
-            System.out.println("no students found");
-            return;
+            if (students.isEmpty()) {
+                System.out.println("no students found");
+                return;
+            }
+
+            for (StudentModel s : students) {
+                System.out.println(s.getId() + "|" + s.getName() + "|" + s.getDep());
+            }
         }
-
-        for(StudentModel s : students){
-            System.out.println(s.getId()+"|"+s.getName()+"|"+s.getDep());
+        catch(SQLException e){
+            System.out.println("DATABASE ERROR:"+e.getMessage());
         }
     }
 
@@ -54,13 +70,18 @@ public class StudentService {
             return;
         }
 
-        StudentModel student = dao.getById(id);
+        try {
+            StudentModel student = dao.getById(id);
 
-        if(student == null){
-            System.out.println("not found");
-            return;
+            if (student == null) {
+                System.out.println("not found");
+                return;
+            }
+            System.out.println(student.getId() + " | " + student.getName() + " | " + student.getDep());
         }
-        System.out.println(student.getId()+" | "+student.getName()+" | "+student.getDep());
+        catch(SQLException e){
+            System.out.println("DATABASE ERROR:"+e.getMessage());
+        }
     }
 
     public void updateDepById(String dep, int id) {
@@ -75,12 +96,16 @@ public class StudentService {
             return;
         }
 
-        boolean update = dao.updateDepById(dep, id);
-        if(update){
-            System.out.println("updated succesfully");
+        try {
+            boolean update = dao.updateDepById(dep, id);
+            if (update) {
+                System.out.println("updated succesfully");
+            } else {
+                System.out.println("not updated");
+            }
         }
-        else{
-            System.out.println("not updated");
+        catch(SQLException e){
+            System.out.println("DATABASE ERROR:"+e.getMessage());
         }
     }
 
@@ -91,12 +116,16 @@ public class StudentService {
             return;
         }
 
-        boolean delete = dao.deleteStudentById(id);
-        if(delete){
-            System.out.println("delted successfully");
+        try {
+            boolean delete = dao.deleteStudentById(id);
+            if (delete) {
+                System.out.println("delted successfully");
+            } else {
+                System.out.println("not deleted");
+            }
         }
-        else{
-            System.out.println("not deleted");
+        catch(SQLException e){
+            System.out.println("DATABASE ERROR:"+e.getMessage());
         }
     }
 }

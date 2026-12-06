@@ -4,7 +4,9 @@ import java.sql.*;
 public class Main{
     public static void main(String [] args) {
         Scanner sc = new Scanner(System.in);
-        StudentService service = new StudentService();
+
+        StudentDAO dao = new StudentDAO();
+        StudentService service = new StudentService(dao);
         while(true) {
             System.out.println("----------- student management system----------");
             System.out.println("1. Add students");

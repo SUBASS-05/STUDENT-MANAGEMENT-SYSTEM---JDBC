@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class StudentDAO {
-    public boolean addStudent(StudentModel student){
+    public boolean addStudent(StudentModel student) throws SQLException{
 
         String sql = "insert into student (id,name,dep) values(?,?,?)";
 
@@ -19,14 +19,9 @@ public class StudentDAO {
             int row = ps.executeUpdate();
             return row >0;
         }
-        catch(SQLException e){
-            e.printStackTrace();
-        }
-
-        return false;
     }
 
-    public List<StudentModel> getAllStudent(){
+    public List<StudentModel> getAllStudent() throws SQLException{
 
         List<StudentModel> students = new ArrayList<>();
         String sql = "select * from student";
@@ -42,13 +37,10 @@ public class StudentDAO {
                 students.add(student);
             }
         }
-        catch(SQLException e){
-            e.printStackTrace();
-        }
         return students;
     }
 
-    public StudentModel getById(int id){
+    public StudentModel getById(int id) throws SQLException{
 
         String sql = "select * from student where id = ?";
 
@@ -66,13 +58,10 @@ public class StudentDAO {
                 }
             }
         }
-        catch(SQLException e){
-            e.printStackTrace();
-        }
         return null;
     }
 
-    public boolean updateDepById(String dep,int id){
+    public boolean updateDepById(String dep,int id)throws SQLException{
 
         String sql = "update student set dep = ? where id = ?";
 
@@ -86,13 +75,9 @@ public class StudentDAO {
 
             return row>0;
         }
-        catch(SQLException e){
-            e.printStackTrace();
-        }
-        return false;
     }
 
-    public boolean deleteStudentById(int id){
+    public boolean deleteStudentById(int id)throws SQLException{
 
         String sql = "delete from student where id = ?";
 
@@ -104,9 +89,5 @@ public class StudentDAO {
 
             return row > 0;
         }
-        catch(SQLException e){
-            e.printStackTrace();
-        }
-        return false;
     }
 }
