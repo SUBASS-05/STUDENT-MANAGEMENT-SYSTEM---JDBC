@@ -6,8 +6,10 @@ import java.util.List;
 
 public class StudentService {
     private final StudentDAO dao;
-    public StudentService(StudentDAO dao){
+    private final NotificationService notificationService;
+    public StudentService(StudentDAO dao,NotificationService notificationService){
         this.dao = dao;
+        this.notificationService = notificationService;
     }
 
     public void addStudent(StudentModel student) {
@@ -35,6 +37,7 @@ public class StudentService {
             boolean add = dao.addStudent(student);
             if (add) {
                 System.out.println("added successfully");
+                notificationService.notifystudent(student);
             } else {
                 System.out.println("not added");
             }

@@ -6,7 +6,9 @@ public class Main{
         Scanner sc = new Scanner(System.in);
 
         StudentDAO dao = new StudentDAO();
-        StudentService service = new StudentService(dao);
+        NotificationService notificationService = new EmailService();
+        StudentService service = new StudentService(dao,notificationService);
+
         while(true) {
             System.out.println("----------- student management system----------");
             System.out.println("1. Add students");
